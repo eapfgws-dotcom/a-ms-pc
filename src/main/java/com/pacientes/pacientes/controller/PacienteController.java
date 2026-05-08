@@ -40,18 +40,16 @@ public class PacienteController {
     // GET -> LISTAR TODOS LOS PACIENTES
     
     @Operation(summary = "Obtener todos los pacientes")
-
     @GetMapping
-    public ResponseEntity<List<Paciente>> listar() {
+    public ResponseEntity<List<Paciente>> listar(@RequestHeader("Authorization") String token) {
 
-        return ResponseEntity.ok(service.obtenerTodos(null));
+        return ResponseEntity.ok(service.obtenerTodos(token));
     }
 
     
     // GET -> OBTENER PACIENTE POR ID
     
     @Operation(summary = "Obtener paciente por ID")
-
     @GetMapping("/{id}")
     public ResponseEntity<Paciente> obtenerPorID(@PathVariable Long id) {
 
